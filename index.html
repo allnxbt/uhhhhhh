@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nama kamu</title>
+<style>
+:root{--bg:#fafaf9;--fg:#18181b;--mute:#71717a;--line:#e4e4e7;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0c0d;--fg:#f4f4f5;--mute:#8b8b94;--line:#232326;--acc:#60a5fa}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Inter",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:620px;margin:0 auto;padding:96px 24px 64px}
+a{color:inherit;text-decoration:none}
+.fade{opacity:0;transform:translateY(8px);animation:in .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+header{display:flex;align-items:center;gap:14px;margin-bottom:40px}
+.av{width:44px;height:44px;border-radius:50%;background:conic-gradient(from 200deg,#f97316,#ec4899,#6366f1,#22d3ee,#f97316);cursor:pointer;transition:transform .6s}
+.av:hover{transform:rotate(180deg) scale(1.05)}
+h1{font-size:15px;font-weight:600}
+.sub{color:var(--mute)}
+p{margin-bottom:16px}
+p a,.link{border-bottom:1px solid var(--line);transition:border-color .2s}
+p a:hover,.link:hover{border-color:var(--fg)}
+h2{font-size:13px;font-weight:500;color:var(--mute);margin:48px 0 12px;letter-spacing:.02em}
+ul{list-style:none}
+li a{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+li a span:last-child{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+ul:hover li a{opacity:.4}
+ul li a:hover{opacity:1}
+li a{transition:opacity .2s}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:8px;box-shadow:0 0 0 0 #22c55e88;animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 7px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+footer{margin-top:64px;display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
+#cur{position:fixed;pointer-events:none;width:8px;height:8px;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:difference;z-index:9}
+@media(hover:none){#cur{display:none}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<main>
+  <header class="fade">
+    <div class="av" title="halo 👋"></div>
+    <div><h1>Nama Kamu</h1><div class="sub">Developer & Designer · Jakarta</div></div>
+  </header>
+
+  <section class="fade" style="animation-delay:.1s">
+    <p>Halo, gw suka bikin hal-hal kecil yang enak dipakai di web — interface, tools, dan eksperimen interaktif.</p>
+    <p>Sekarang lagi kerja di <a href="#">Perusahaan</a>, sebelumnya di <a href="#">Studio</a>. Di waktu luang ngoprek open source dan foto-foto.</p>
+    <p class="sub"><span class="dot"></span>Open buat kolaborasi</p>
+  </section>
+
+  <section class="fade" style="animation-delay:.2s">
+    <h2>Projects</h2>
+    <ul>
+      <li><a href="#"><span>Proyek Satu — library UI kecil</span><span>2026</span></a></li>
+      <li><a href="#"><span>Proyek Dua — app catatan</span><span>2025</span></a></li>
+      <li><a href="#"><span>Proyek Tiga — eksperimen WebGL</span><span>2025</span></a></li>
+      <li><a href="#"><span>Proyek Empat — CLI tool</span><span>2024</span></a></li>
+    </ul>
+  </section>
+
+  <section class="fade" style="animation-delay:.3s">
+    <h2>Experience</h2>
+    <ul>
+      <li><a href="#"><span>Perusahaan · Frontend Engineer</span><span>2024 — now</span></a></li>
+      <li><a href="#"><span>Studio · Designer</span><span>2022 — 24</span></a></li>
+    </ul>
+  </section>
+
+  <section class="fade" style="animation-delay:.4s">
+    <h2>Contact</h2>
+    <p>Email ke <a href="mailto:halo@contoh.com">halo@contoh.com</a> atau temukan gw di <a href="#">GitHub</a>, <a href="#">X</a>, <a href="#">Instagram</a>.</p>
+  </section>
+
+  <footer class="fade" style="animation-delay:.5s"><span>© <span id="y"></span></span><span id="clock"></span></footer>
+</main>
+<script>
+y.textContent=new Date().getFullYear();
+const t=()=>clock.textContent=new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'})+' WIB';t();setInterval(t,1e4);
+addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('a,.av').forEach(a=>{a.onmouseenter=()=>{cur.style.width=cur.style.height='28px'};a.onmouseleave=()=>{cur.style.width=cur.style.height='8px'}});
+</script>
+</body>
+</html>
